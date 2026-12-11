@@ -1,0 +1,141 @@
+[![Tweet](https://img.shields.io/twitter/url/http/shields.io.svg?style=social)](https://twitter.com/intent/tweet?text=Statistical%20Forecasting%20Algorithms&url=https://github.com/neuralforecast&hashtags=StatisticalModels,TimeSeries,Forecasting)
+[![Slack](https://img.shields.io/badge/Slack-4A154B?&logo=slack&logoColor=white)](https://join.slack.com/t/community/shared_invite/zt-1pmhan9j5-F54XR20edHk0UtYAPcW4KQ)
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/neuralforecast/main/nbs/imgs_indx/logo_new.png" />
+<h1 align="center">Neural 🧠 Forecast</h1>
+<h3 align="center">User friendly state-of-the-art neural forecasting models</h3>
+
+[![pytest](https://github.com/neuralforecast/actions/workflows/pytest.yml/badge.svg)](https://github.com/neuralforecast/actions/workflows/pytest.yml)
+[![Python](https://img.shields.io/pypi/pyversions/neuralforecast)](https://pypi.org/project/neuralforecast/)
+[![PyPi](https://img.shields.io/pypi/v/neuralforecast?color=blue)](https://pypi.org/project/neuralforecast/)
+[![conda](https://img.shields.io/conda/vn/conda-forge/neuralforecast?color=seagreen&label=conda)](https://anaconda.org/conda-forge/neuralforecast)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/neuralforecast/blob/main/LICENSE)
+[![docs](https://img.shields.io/website-up-down-green-red/https/neuralforecast.svg?label=docs)](https://neuralforecast.io/)
+
+
+**NeuralForecast** offers a large collection of neural forecasting models focusing on their performance, usability, and robustness. The models range from classic networks like RNNs to the latest transformers: `MLP`, `LSTM`, `GRU`, `RNN`, `TCN`, `TimesNet`, `BiTCN`, `DeepAR`, `NBEATS`, `NBEATSx`, `NHITS`, `TiDE`, `DeepNPTS`, `TSMixer`, `TSMixerx`, `MLPMultivariate`, `DLinear`, `NLinear`, `TFT`, `Informer`, `AutoFormer`, `FedFormer`, `PatchTST`, `iTransformer`, `StemGNN`, and `TimeLLM`.
+</div>
+
+## Installation
+
+You can install `NeuralForecast` with:
+
+```python
+pip install neuralforecast
+
+or
+
+```python
+conda install -c conda-forge neuralforecast
+```
+
+Vist our [Installation Guide](https://nixtlaverse.nixtla.io/neuralforecast/docs/getting-started/installation.html) for further details.
+
+## Quick Start
+
+**Minimal Example**
+
+```python
+from neuralforecast import NeuralForecast
+from neuralforecast.models import NBEATS
+from neuralforecast.utils import AirPassengersDF
+
+nf = NeuralForecast(
+    models = [NBEATS(input_size=24, h=12, max_steps=100)],
+    freq = 'ME'
+)
+
+nf.fit(df=AirPassengersDF)
+nf.predict()
+```
+
+**Get Started with this [quick guide](https://nixtlaverse.nixtla.io/neuralforecast/docs/getting-started/quickstart.html).**
+
+## Why?
+
+There is a shared belief in Neural forecasting methods' capacity to improve forecasting pipeline's accuracy and efficiency.
+
+Unfortunately, available implementations and published research are yet to realize neural networks' potential. They are hard to use and continuously fail to improve over statistical methods while being computationally prohibitive. For this reason, we created `NeuralForecast`, a library favoring proven accurate and efficient models focusing on their usability.
+
+## Features
+
+* Fast and accurate implementations of more than 30 state-of-the-art models. See the entire [collection here](https://nixtlaverse.nixtla.io/neuralforecast/docs/capabilities/overview.html).
+* Support for exogenous variables and static covariates.
+* Interpretability methods for trend, seasonality and exogenous components.
+* Probabilistic Forecasting with adapters for quantile losses and parametric distributions.
+* Train and Evaluation Losses with scale-dependent, percentage and scale independent errors, and parametric likelihoods.
+* Automatic Model Selection with distributed automatic hyperparameter tuning.
+* Familiar sklearn syntax: `.fit` and `.predict`.
+
+## Highlights
+
+* Official `NHITS` implementation, published at AAAI 2023. See [paper](https://ojs.aaai.org/index.php/AAAI/article/view/25854) and [experiments](https://github.com/Nixtla/neuralforecast/tree/main/experiments).
+* Official `NBEATSx` implementation, published at the International Journal of Forecasting. See [paper](https://www.sciencedirect.com/science/article/pii/S0169207022000413).
+* Unified with`StatsForecast`, `MLForecast`, and `HierarchicalForecast` interface `NeuralForecast().fit(Y_df).predict()`, inputs and outputs.
+* Built-in integrations with `utilsforecast` and `coreforecast` for visualization and data-wrangling efficient methods.
+* Integrations with `Ray` and `Optuna` for automatic hyperparameter optimization.
+* Predict with little to no history using Transfer learning. Check the experiments [here](https://github.com/Nixtla/transfer-learning-time-series).
+
+Missing something? Please open an issue or write us in [![Slack](https://img.shields.io/badge/Slack-4A154B?&logo=slack&logoColor=white)](https://join.slack.com/t/nixtlaworkspace/shared_invite/zt-135dssye9-fWTzMpv2WBthq8NK0Yvu6A)
+
+## Examples and Guides
+
+The [documentation page](https://nixtlaverse.nixtla.io/neuralforecast/docs/getting-started/introduction.html) contains all the examples and tutorials.
+
+📈 [Automatic Hyperparameter Optimization](https://nixtlaverse.nixtla.io/neuralforecast/docs/capabilities/hyperparameter_tuning.html): Easy and Scalable Automatic Hyperparameter Optimization with `Auto` models on `Ray` or `Optuna`.
+
+🌡️ [Exogenous Regressors](https://nixtlaverse.nixtla.io/neuralforecast/docs/capabilities/exogenous_variables.html): How to incorporate static or temporal exogenous covariates like weather or prices.
+
+🔌 [Transformer Models](https://nixtlaverse.nixtla.io/neuralforecast/docs/tutorials/longhorizon_transformers.html): Learn how to forecast with many state-of-the-art Transformers models.
+
+👑 [Hierarchical Forecasting](https://nixtlaverse.nixtla.io/neuralforecast/docs/tutorials/hierarchical_forecasting.html): forecast series with very few non-zero observations.
+
+👩‍🔬 [Add Your Own Model](https://nixtlaverse.nixtla.io/neuralforecast/docs/tutorials/adding_models.html): Learn how to add a new model to the library.
+
+## Saving and loading models
+
+From 3.3.0 a saved directory holds [safetensors](https://github.com/huggingface/safetensors)
+weights and JSON metadata, and is loaded without executing any code it contains. Earlier versions
+used pickle, which runs arbitrary code from the artifact on load, so the legacy format is now
+opt-in:
+
+```python
+nf.save('./checkpoints/')                      # writes the new format
+nf2 = NeuralForecast.load('./checkpoints/')    # no pickle, no code execution
+```
+
+What changed, if you have artifacts or code from an earlier version:
+
+* **Older directories need consent or conversion.** Pass `allow_pickle=True` to read one in place,
+  which executes code contained in it, or convert it once with
+  `python -m neuralforecast.migrate ./old_checkpoints/`. A directory saved with
+  `save_dataset=True` must be converted — its dataset has no safe reader.
+* **Remote paths are opt-in.** `NeuralForecast.load('s3://bucket/models/', trust_remote=True)`,
+  because whoever can write that location chooses what runs on the loading machine.
+* **Custom losses, optimizers and schedulers must be registered** with `register_loss`,
+  `register_optimizer` or `register_lr_scheduler`, in the process that loads as well as the one
+  that saves.
+* **`TimeLLM` can no longer be saved or loaded.** It resolves its `llm` argument through
+  `from_pretrained` while being constructed, so an artifact could direct that fetch. Train and
+  predict with it in the same process.
+
+The [save and load guide](https://nixtlaverse.nixtla.io/neuralforecast/docs/capabilities/save_load_models.html)
+covers this in full.
+
+## Models
+
+See the entire [collection here](https://nixtlaverse.nixtla.io/neuralforecast/docs/capabilities/overview.html).
+
+Missing a model? Please open an issue or write us in [![Slack](https://img.shields.io/badge/Slack-4A154B?&logo=slack&logoColor=white)](https://join.slack.com/t/nixtlaworkspace/shared_invite/zt-135dssye9-fWTzMpv2WBthq8NK0Yvu6A)
+
+## How to contribute
+
+If you wish to contribute to the project, please refer to our [contribution guidelines](https://github.com/Nixtla/neuralforecast/blob/main/CONTRIBUTING.md).
+
+
+## 🙏 How to cite
+
+If you enjoy or benefit from using these Python implementations, a citation to the repository will be greatly appreciated.
+
+
